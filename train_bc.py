@@ -19,19 +19,12 @@ from model import BCPolicy
 
 
 def train_step(model, optimizer, obs_batch, action_batch):
-    """Один шаг обучения BC (см. Урок 5).
-
-    TODO: реализуйте классический цикл PyTorch из 5 шагов:
-      1) обнулите градиенты (``optimizer.zero_grad``);
-      2) прямой проход: ``pred = model(obs_batch)``;
-      3) посчитайте MSE-loss между ``pred`` и ``action_batch``;
-      4) обратный проход (``loss.backward``);
-      5) шаг оптимизатора (``optimizer.step``).
-    Верните значение loss как число (``loss.item()``).
-    """
-    raise NotImplementedError(
-        "Реализуйте train_step — один шаг обучения BC (см. Урок 5)."
-    )
+    optimizer.zero_grad()
+    pred = model(obs_batch)
+    loss = nn.functional.mse_loss(pred, action_batch)
+    loss.backward()
+    optimizer.step()
+    return loss.item()
 
 
 def parse_args():

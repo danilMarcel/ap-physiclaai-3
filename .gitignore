@@ -19,11 +19,7 @@ logs/
 
 # Медиа
 *.mp4
-*.png
 *.jpg
-frame_check.png
-episode_frames.png
-check_frame.png
 
 # IDE
 .idea/
